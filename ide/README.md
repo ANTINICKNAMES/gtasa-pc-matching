@@ -518,3 +518,11 @@ their backend set by `modernrender.py`), and VC7's `LIBCMT.PDB` beside `LIBCMT.L
 renderers, on the GTX 1050 and on the HD 630, chosen by the registry's `Renderer` value. Not tried on Windows yet: `build.py` itself (the matching build came from Linux:
 `capstone` wasn't installed), Visual Studio (the error list, the debugger with lld-link's PDB), and the `.exe`
 installer of LLVM 22 and before.
+
+`tools\build.py` (Compact and NormalMatching's command) was tried on Windows 11 (#4713, win3's journal entry of
+2026-12-02), with python.org's Python 3.10 and `capstone` 5.0.9 from PyPI in a venv, no MSYS2 and no wine: with
+`--link7`, as GNU ld wasn't installed, it compiled, assembled and linked natively in about 90 s, and both exes, and
+`--nonmatching --link7`'s, were the Linux `--link7` build's bytes (LINK's matching link doesn't match yet, on either
+side), from a CRLF checkout in a folder with a space and brackets too. What hasn't been tried there: the default link
+with MSYS2's GNU ld, so a matching exe and the gates that read one (`try-func.py`, `check-relocation.py`,
+`count-windows.py`, which also need `pefile`, and `link7.py --check`, which needs the matching build).
