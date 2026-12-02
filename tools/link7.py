@@ -2270,8 +2270,14 @@ def main():
         # the IDE's link step: the checked-in response file and the objects of asm/ build.py assembled, no map
         if not os.path.isdir(build.OBJ):
             sys.exit("run tools/build.py first: this links the objects of asm/ it assembles")
-    elif not os.path.exists(MAP) or os.path.exists(build.DOESNT_MATCH):
+    elif not os.path.exists(MAP):
         sys.exit("run tools/build.py first: this links its objects, and it has to match")
+    elif os.path.exists(build.DOESNT_MATCH):
+        if "--nonmatching" not in sys.argv or "--check" in sys.argv or "--matching" in sys.argv:
+            sys.exit("run tools/build.py first: this links its objects, and it has to match")
+        # the non-matching link takes only the objects' order from the map, which a build that doesn't match has too:
+        # build.py --link7's, the only matching build on a machine without GNU ld until #3736 (#4713)
+        print(f"{os.path.relpath(MAP, ROOT)} is from a build that didn't match: its objects' order is taken all the same")
     if "--check-response" in sys.argv or "--write-response" in sys.argv:
         if not check_response(write="--write-response" in sys.argv):
             sys.exit(1)
