@@ -3989,6 +3989,8 @@ it's read. handy (with precompiled_handy.h) reads handy.h and 2DEffect.h after R
 RpGeometryGetNum2dEffects out in its one caller ahead of them and reads autopilot.h for its IL ahead of
 cbsCalcMeanBSphereCenterCB (FAKEMATCH #4955, pch2, 2026-12-04): a header the unit reads itself puts its inlines' copies
 where it's read, and a function between two include lines is held or not by the IL ahead of it.
+Collision (with precompiled_collision.h) reads 2DEffect.h for its IL between ColLine.h and ColModel.h
+(FAKEMATCH #4958, pch2, 2026-12-04).
 
 ## Inline copies and function order
 
