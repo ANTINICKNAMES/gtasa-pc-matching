@@ -2160,11 +2160,13 @@ void CMenuManager::SwitchMenuOnAndOff()
                 CPad::GetPad(CurrentPadInUse)->Clear(false, true);
                 CPad::GetPad(CurrentPadInUse)->ClearKeyBoardHistory();
                 CPad::GetPad(CurrentPadInUse)->ClearMouseHistory();
+#if !defined(GTA_FIXES)
                 if (isCurrentModeFullscreen())
                 {
                     DIReleaseMouse();
                     DInput_InitMouseDevice(true);
                 }
+#endif
                 m_field4 = STATS_SCROLL_SPEED_NORMAL;
                 SaveSettings();
                 pControlEdit = NULL;
@@ -2207,11 +2209,13 @@ void CMenuManager::SwitchMenuOnAndOff()
                 CPad::GetPad(CurrentPadInUse)->Clear(false, true);
                 CPad::GetPad(CurrentPadInUse)->ClearKeyBoardHistory();
                 CPad::GetPad(CurrentPadInUse)->ClearMouseHistory();
+#if !defined(GTA_FIXES)
                 if (isCurrentModeFullscreen())
                 {
                     DIReleaseMouse();
                     DInput_InitMouseDevice(false);
                 }
+#endif
                 Initialise();
                 LoadAllTextures();
                 gamma.setGamma(m_field3c / BRIGHTNESS_GAMMA_SCALE, true);
@@ -2232,11 +2236,13 @@ void CMenuManager::SwitchMenuOnAndOff()
         m_field5f = false;
         m_field5c = true;
         m_fieldf4 = true;
+#if !defined(GTA_FIXES)
         if (isCurrentModeFullscreen())
         {
             DIReleaseMouse();
             DInput_InitMouseDevice(false);
         }
+#endif
         Initialise();
         LoadAllTextures();
         // Both arms reset the option: cl hoists a store the two arms share to between the test and its jump, as the
