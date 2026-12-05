@@ -2209,8 +2209,21 @@ void CRadar::DrawEntityBlip(int32 BlipIndex, bool8 bDrawSpriteBlip)
                 WorldPosition.y -= CMaths::Sin(DEGTORAD(airstrip_table[airstrip_location].direction)) * offset_pos;
                 TransformRealWorldPointToRadarSpace(radarPt, CVector2D(WorldPosition));
 
+#if defined(GTA_FIXES)
+                // A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The light moves
+                // RUNWAY_LIGHT_STEP along the runway in a call more than RUNWAY_LIGHT_TIME (3) ms after its last step,
+                // and in every call while it's off the radar (DrawBlips calls this twice a frame), so up to about
+                // 300 fps it moved in every frame and a run down the runway took 0.52 s at 25 fps, 0.09 s at 140 and
+                // 0.06 s at 300. Here it moves only in a frame that starts a new RUNWAY_LIGHT_FRAME_MS of the
+                // game clock, one of PC's 25 fps frames, and then as PC's, so at 25 fps nothing changes
+                if (CTimer::GetTimeInMilliseconds() / RUNWAY_LIGHT_FRAME_MS !=
+                        CTimer::GetPreviousTimeInMilliseconds() / RUNWAY_LIGHT_FRAME_MS &&
+                    (radarPt.Magnitude() >= RADAR_BLIP_EDGE ||
+                     GETTIMEINMILLISECONDS() - RunwayLightCounter > RUNWAY_LIGHT_TIME))
+#else
                 if (radarPt.Magnitude() >= RADAR_BLIP_EDGE ||
                     GETTIMEINMILLISECONDS() - RunwayLightCounter > RUNWAY_LIGHT_TIME)
+#endif
                 {
                     offset_pos += RUNWAY_LIGHT_STEP;
                     if (offset_pos > airstrip_table[airstrip_location].length)
