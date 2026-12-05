@@ -295,6 +295,19 @@ enum
 #define MAP_SCROLL_SPEED_KEYS 2  // real name unknown
 #define MAP_SCROLL_SPEED_MOUSE 50  // real name unknown
 #define MAP_PRESS_TIME 20  // real name unknown
+#if defined(GTA_FIXES)
+// A fix of PC's own frame-rate dependence (#4956, GTA_FIXES: the wiki's Fixes page). The map's zoom and scroll take a
+// step in a frame more than MAP_PRESS_TIME ms after the last one, so at 25 fps every frame, at 60 every other frame and
+// at 300 one frame in 6 or 7: a held key zoomed and scrolled 25 steps a second at 25 fps and 47 at 140, and a mouse
+// wheel's notch, which lasts one frame, was lost in the frames between (half of them at 60 fps, three in four at 300,
+// all of them uncapped). Here a step is taken once a frame that starts a new MAP_PRESS_FRAME_MS of the pause-mode
+// clock, one of PC's 25 fps frames, so at 25 fps nothing changes, and a wheel's notch zooms in its frame whether a step
+// is due or not
+#define MAP_PRESS_FRAME_MS 40
+#define MAP_PRESS_DUE(last) (GETTIMEINMILLISECONDS() / MAP_PRESS_FRAME_MS != (last) / MAP_PRESS_FRAME_MS)
+#else
+#define MAP_PRESS_DUE(last) (GETTIMEINMILLISECONDS() - (last) > MAP_PRESS_TIME)
+#endif
 #define MAP_DPAD_SCALE 0.6f  // real name unknown
 #define MAP_MOUSE_DRAG_STEP 14.0f  // real name unknown
 
